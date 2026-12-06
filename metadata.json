@@ -1,0 +1,7 @@
+{
+  "name": "AgroNexa AI",
+  "description": "Intelligent Multimodal Agricultural Advisory & Crop Health Platform inspired by SIH25076",
+  "requestFramePermissions": ["microphone", "camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
