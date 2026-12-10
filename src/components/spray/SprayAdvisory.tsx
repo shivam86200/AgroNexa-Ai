@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   evaluateSprayConditions,
+  findCropSprayDefault,
+  requestAiSprayEvaluation,
   runLiveSprayEvaluation,
   SprayInputValidationError,
   SprayInputValidationErrors,
@@ -116,8 +118,41 @@ export const SprayAdvisory: React.FC = () => {
   const [evaluation, setEvaluation] = useState<SprayEvaluation | null>(null);
   const [fetchError, setFetchError] = useState<FetchErrorState | null>(null);
   const [showWhyExpanded, setShowWhyExpanded] = useState<boolean>(true);
+  const [autoMatchedCropHint, setAutoMatchedCropHint] = useState<string | null>(null);
 
   const requestCounterRef = useRef<number>(0);
+  const isChemicalManualRef = useRef<boolean>(false);
+  const isPestManualRef = useRef<boolean>(false);
+
+  const handleCropChange = (nextCrop: string) => {
+    setCrop(nextCrop);
+    if (fieldErrors.crop) {
+      setFieldErrors((prev) => ({ ...prev, crop: undefined }));
+    }
+
+    const matched = findCropSprayDefault(nextCrop);
+    if (matched) {
+      if (!isChemicalManualRef.current) {
+        setChemicalName(matched.defaultChemical);
+      }
+      if (!isPestManualRef.current) {
+        setTargetPest(matched.defaultPest);
+      }
+      setAutoMatchedCropHint(
+        !isChemicalManualRef.current ? `Auto-matched verified product for ${matched.displayName}` : null
+      );
+    } else if (nextCrop.trim().length >= 3) {
+      if (!isChemicalManualRef.current) {
+        setChemicalName('');
+      }
+      if (!isPestManualRef.current) {
+        setTargetPest('');
+      }
+      setAutoMatchedCropHint('Custom crop — AI will analyze with live weather');
+    } else {
+      setAutoMatchedCropHint(null);
+    }
+  };
 
   const executeLiveEvaluation = useCallback(
     async (
@@ -258,17 +293,30 @@ export const SprayAdvisory: React.FC = () => {
     void executeLiveEvaluation({ crop, location, chemicalName, targetPest });
   };
 
-  const handleUseExplicitDemoFallback = () => {
+  const handleUseExplicitDemoFallback = async () => {
     const validationErrors = validateSprayInputs({ crop, location, chemicalName, targetPest });
     if (Object.keys(validationErrors).length > 0) {
       setFieldErrors(validationErrors);
       return;
     }
     const demoWeather = createExplicitDemoSprayWeather(location.trim());
-    const demoEvaluation = evaluateSprayConditions(
+    let demoEvaluation = evaluateSprayConditions(
       { crop, location, chemicalName, targetPest },
       demoWeather
     );
+    if (demoEvaluation.status === 'INSUFFICIENT DATA') {
+      setIsEvaluating(true);
+      try {
+        demoEvaluation = await requestAiSprayEvaluation(
+          { crop, location, chemicalName, targetPest },
+          demoWeather
+        );
+      } catch {
+        // Keep deterministic insufficient-data evaluation if AI endpoint is unavailable
+      } finally {
+        setIsEvaluating(false);
+      }
+    }
     setWeather(demoWeather);
     setEvaluation(demoEvaluation);
     setFetchError(null);
@@ -323,13 +371,8 @@ export const SprayAdvisory: React.FC = () => {
               type="text"
               list="spray-crop-suggestions"
               value={crop}
-              onChange={(e) => {
-                setCrop(e.target.value);
-                if (fieldErrors.crop) {
-                  setFieldErrors((prev) => ({ ...prev, crop: undefined }));
-                }
-              }}
-              placeholder="e.g. Wheat (HD-2967)"
+              onChange={(e) => handleCropChange(e.target.value)}
+              placeholder="Any crop (e.g. Wheat, Tomato, Potato, Mango)"
               aria-invalid={Boolean(fieldErrors.crop)}
               className={`w-full px-3 py-2 bg-stone-50 border rounded-xl text-stone-900 font-medium focus:ring-2 focus:outline-none ${
                 fieldErrors.crop
@@ -342,8 +385,14 @@ export const SprayAdvisory: React.FC = () => {
                 <option key={item} value={item} />
               ))}
             </datalist>
-            {fieldErrors.crop && (
+            {fieldErrors.crop ? (
               <p className="text-[11px] text-rose-600 font-medium mt-1">{fieldErrors.crop}</p>
+            ) : autoMatchedCropHint ? (
+              <p className="text-[10px] text-emerald-700 font-medium mt-1">{autoMatchedCropHint}</p>
+            ) : (
+              <p className="text-[10px] text-stone-400 mt-1">
+                Supports all crops (35+ verified presets + AI live-weather analysis).
+              </p>
             )}
           </div>
 
@@ -383,8 +432,12 @@ export const SprayAdvisory: React.FC = () => {
               type="text"
               list="spray-product-suggestions"
               value={chemicalName}
-              onChange={(e) => setChemicalName(e.target.value)}
-              placeholder="e.g. Propiconazole 25% EC"
+              onChange={(e) => {
+                const val = e.target.value;
+                setChemicalName(val);
+                isChemicalManualRef.current = val.trim().length > 0;
+              }}
+              placeholder="Auto-matched or enter any product"
               className="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl text-stone-900 font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none"
             />
             <datalist id="spray-product-suggestions">
@@ -393,7 +446,7 @@ export const SprayAdvisory: React.FC = () => {
               ))}
             </datalist>
             <p className="text-[10px] text-stone-400 mt-1">
-              Required for label-specific thresholds (PAU / CIB&amp;RC).
+              Auto-matched per crop or AI-evaluated with live weather (PAU / CIB&amp;RC).
             </p>
           </div>
 
@@ -405,8 +458,12 @@ export const SprayAdvisory: React.FC = () => {
               id="spray-pest"
               type="text"
               value={targetPest}
-              onChange={(e) => setTargetPest(e.target.value)}
-              placeholder="e.g. Yellow Stripe Rust"
+              onChange={(e) => {
+                const val = e.target.value;
+                setTargetPest(val);
+                isPestManualRef.current = val.trim().length > 0;
+              }}
+              placeholder="e.g. Early Blight, Rust, Aphids"
               className="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl text-stone-900 font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none"
             />
           </div>
@@ -686,7 +743,7 @@ export const SprayAdvisory: React.FC = () => {
                     Fetching Live Weather &amp; Evaluating Spray Conditions...
                   </p>
                   <p className="text-xs text-stone-500 mt-1">
-                    Geocoding {location || 'farm location'}, retrieving Open-Meteo hourly forecast, and checking PAU / CIB&amp;RC guidance.
+                    Geocoding {location || 'farm location'}, retrieving Open-Meteo hourly forecast, and analyzing {crop || 'crop'} conditions via PAU / CIB&amp;RC &amp; AI models.
                   </p>
                 </div>
               </div>

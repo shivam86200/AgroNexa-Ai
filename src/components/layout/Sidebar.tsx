@@ -15,6 +15,7 @@ import {
   Settings,
   Sparkles,
   MapPin,
+  FileDown,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -123,15 +124,26 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPath, onNavigate }) => 
         })}
       </div>
 
-      {/* Verified RAG Badge Footnote */}
-      <div className="p-3.5 m-3 rounded-xl bg-stone-950/70 border border-stone-800 text-[11px] text-stone-400">
-        <div className="flex items-center gap-1.5 text-emerald-400 font-semibold mb-1">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>ICAR & PAU Verified</span>
+      {/* Verified RAG Badge & Study Material PDF Download */}
+      <div className="p-3.5 m-3 rounded-xl bg-stone-950/70 border border-stone-800 text-[11px] text-stone-400 space-y-2.5">
+        <div>
+          <div className="flex items-center gap-1.5 text-emerald-400 font-semibold mb-1">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>ICAR & PAU Verified</span>
+          </div>
+          <p className="text-stone-400 text-[10px] leading-relaxed">
+            Grounding agronomy responses with peer-reviewed research bulletins.
+          </p>
         </div>
-        <p className="text-stone-400 text-[10px] leading-relaxed">
-          Grounding agronomy responses with peer-reviewed research bulletins.
-        </p>
+
+        <a
+          href="/AgroNexa_AI_Study_Material.pdf"
+          download="AgroNexa_AI_Study_Material.pdf"
+          className="w-full flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-emerald-700/90 hover:bg-emerald-600 text-white text-[11px] font-semibold transition-colors"
+        >
+          <FileDown className="w-3.5 h-3.5 shrink-0" />
+          <span>Study Material PDF</span>
+        </a>
       </div>
     </aside>
   );

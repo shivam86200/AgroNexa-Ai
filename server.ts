@@ -194,6 +194,229 @@ async function startServer() {
     }
   });
 
+  const SPRAY_ADVISORY_RESPONSE_SCHEMA = {
+    type: Type.OBJECT,
+    properties: {
+      status: {
+        type: Type.STRING,
+        description: 'Exactly one of: "SUITABLE", "REVIEW REQUIRED", "UNSUITABLE", or "INSUFFICIENT DATA".',
+      },
+      summary: {
+        type: Type.STRING,
+        description:
+          'Concise 1 to 2 sentence overall spray decision summary referencing the live weather at the exact farm location, the target crop, and the chemical/product (or foliar spray guidance for the crop).',
+      },
+      reasons: {
+        type: Type.ARRAY,
+        items: { type: Type.STRING },
+        description:
+          '1 to 4 specific, data-grounded bullet reasons citing the exact live Open-Meteo wind, humidity/Delta T, temperature, and rain forecast values.',
+      },
+      weatherFactors: {
+        type: Type.ARRAY,
+        items: {
+          type: Type.OBJECT,
+          properties: {
+            factor: {
+              type: Type.STRING,
+              description:
+                'Must be one of the 6 exact titles: "Wind Speed & Drift Risk", "Wind Direction", "Relative Humidity & Evaporation Risk", "Rainfall Forecast & Rain-Fast Window", "Temperature", "Crop & Product Restrictions".',
+            },
+            currentValue: {
+              type: Type.STRING,
+              description: 'Exact live measurement string formatted cleanly (e.g., "3.8 km/h (gusts 14 km/h)", "E (93°)", "80% (Delta T 2.3°C)", "41% prob / 0 mm (next 3h)", "15.7°C (feels like 15.8°C)", or "<Product> → <Crop>").',
+            },
+            safeThreshold: {
+              type: Type.STRING,
+              description: 'Verified crop/formulation benchmark range (e.g., "2–15 km/h (gusts ≤ 22 km/h)", "RH 40%–85%, Delta T 2–8°C", "< 30% prob, < 0.5 mm during 3h rain-fast window").',
+            },
+            status: {
+              type: Type.STRING,
+              description: 'Exactly one of: "suitable", "review", "unsuitable", or "insufficient".',
+            },
+            explanation: {
+              type: Type.STRING,
+              description: 'Clear 1 to 2 sentence agricultural explanation tied directly to the live telemetry and the specific crop/product. Never include pesticide dosages.',
+            },
+            sourceReference: {
+              type: Type.STRING,
+              description: 'Short institutional reference basis, e.g., "ICAR / PAU Package of Practices & CIB&RC Guidelines" or "PAU Safe Spraying & Drift Management Practice".',
+            },
+          },
+          required: ['factor', 'currentValue', 'safeThreshold', 'status', 'explanation', 'sourceReference'],
+        },
+        description: 'Exactly 6 structured factor assessments in order: Wind Speed & Drift Risk, Wind Direction, Relative Humidity & Evaporation Risk, Rainfall Forecast & Rain-Fast Window, Temperature, Crop & Product Restrictions.',
+      },
+      recommendations: {
+        type: Type.ARRAY,
+        items: { type: Type.STRING },
+        description:
+          '4 to 5 concise, actionable field next steps (microclimate inspection, low-drift nozzle calibration, crop-specific foliage/flowering/timing precautions, and PPE). Strictly NO pesticide dosage recommendations.',
+      },
+      guidanceSource: {
+        type: Type.STRING,
+        description:
+          'Short attribution string naming the agricultural guidance basis, e.g., "AgroNexa AI Agronomy Analysis (ICAR / PAU / CIB&RC Guidelines)".',
+      },
+    },
+    required: ['status', 'summary', 'reasons', 'weatherFactors', 'recommendations', 'guidanceSource'],
+  };
+
+  app.post('/api/spray-advisory', async (req, res) => {
+    try {
+      if (!process.env.GEMINI_API_KEY) {
+        return res.status(503).json({
+          error: 'AI spray advisory service is not configured. Please check GEMINI_API_KEY in Settings > Secrets.',
+        });
+      }
+
+      const { crop, chemicalName, targetPest, weather } = req.body ?? {};
+
+      if (typeof crop !== 'string' || crop.trim().length < 2) {
+        return res.status(400).json({ error: 'A valid target crop name is required.' });
+      }
+      if (!weather || typeof weather !== 'object' || typeof weather.temperatureC !== 'number') {
+        return res.status(400).json({ error: 'Valid live weather telemetry is required for spray evaluation.' });
+      }
+
+      const safeCrop = crop.trim().slice(0, 120);
+      const safeChemical =
+        typeof chemicalName === 'string' && chemicalName.trim()
+          ? chemicalName.trim().slice(0, 140)
+          : '';
+      const safePest =
+        typeof targetPest === 'string' && targetPest.trim()
+          ? targetPest.trim().slice(0, 160)
+          : 'General crop protection / preventive foliar spray';
+
+      const hourlySummary = Array.isArray(weather.hourlyNext6h)
+        ? weather.hourlyNext6h
+            .slice(0, 6)
+            .map(
+              (h: {
+                time?: string;
+                temperatureC?: number;
+                humidityPercent?: number;
+                precipitationProbabilityPercent?: number;
+                precipitationMm?: number;
+                windSpeedKmh?: number;
+                windGustsKmh?: number;
+              }) =>
+                `${h.time ?? ''}: ${h.temperatureC ?? '?'}°C, RH ${h.humidityPercent ?? '?'}%, Rain ${h.precipitationProbabilityPercent ?? '?'}% (${h.precipitationMm ?? 0} mm), Wind ${h.windSpeedKmh ?? '?'} km/h (gusts ${h.windGustsKmh ?? '?'} km/h)`
+            )
+            .join('\n')
+        : 'Not available';
+
+      const prompt = [
+        `Evaluate live weather-aware foliar spray suitability for the following farmer request:`,
+        `- Target Crop: ${safeCrop}`,
+        `- Farm Location: ${weather.locationDisplayName || 'India'}`,
+        `- Chemical / Product: ${safeChemical || 'Not specified (evaluate general foliar spray conditions for this crop and remind farmer to verify registered CIB&RC product label)'}`,
+        `- Target Disease / Pest: ${safePest}`,
+        ``,
+        `LIVE WEATHER TELEMETRY (${weather.dataSource || 'Open-Meteo Weather API (Live)'}, observed ${weather.observedAt || 'current'}):`,
+        `- Ambient Temperature: ${weather.temperatureC}°C (feels like ${weather.feelsLikeC}°C)`,
+        `- Sky Condition: ${weather.condition || 'N/A'}`,
+        `- Relative Humidity: ${weather.humidityPercent}% (Delta T: ${weather.deltaT}°C)`,
+        `- Wind Velocity: ${weather.windSpeedKmh} km/h (gusts ${weather.windGustsKmh} km/h)`,
+        `- Wind Direction: ${weather.windDirection} (${weather.windDirectionDeg}°)`,
+        `- Current Precipitation: ${weather.currentPrecipitationMm} mm`,
+        `- Next 6h Rain Forecast: ${weather.rainProbabilityNext6hPercent}% max probability, ${weather.rainAmountNext6hMm} mm total`,
+        `- Next 6h Peak Wind: ${weather.maxWindNext6hKmh} km/h`,
+        ``,
+        `NEXT 6 HOURS HOURLY FORECAST:`,
+        hourlySummary,
+        ``,
+        `INSTRUCTIONS:`,
+        `1. Produce a precise, structured 6-factor Weather-Aware Spray Decision tailored specifically to ${safeCrop}${safeChemical ? ` and ${safeChemical}` : ''}.`,
+        `2. Include all 6 exact factors in order: "Wind Speed & Drift Risk", "Wind Direction", "Relative Humidity & Evaporation Risk", "Rainfall Forecast & Rain-Fast Window", "Temperature", and "Crop & Product Restrictions".`,
+        `3. Use the exact live weather measurements above in every factor's currentValue and explanation. Never alter or invent weather numbers.`,
+        `4. Determine realistic, crop-appropriate agronomy thresholds grounded in ICAR, State Agricultural University (PAU/IIHR/IARI), and CIB&RC spraying practices for ${safeCrop} (for example, rain-fast period, heat/phytotoxicity limits for delicate vegetable/fruit foliage vs field crops, pollinator/flowering precautions, and drift limits).`,
+        `5. Aggregate overall status strictly from the 6 factors: if any factor is "unsuitable", overall status MUST be "UNSUITABLE"; else if any factor is "review", overall status MUST be "REVIEW REQUIRED"; else "SUITABLE".`,
+        `6. In "Crop & Product Restrictions", mention crop-specific precautions for ${safeCrop} (dry foliage, dew/midday heat avoidance, flowering/pollinator safety if relevant, PHI and CIB&RC label verification, and note the target pest/disease: ${safePest}). If ${safeChemical || 'a product'} is not registered for ${safeCrop}, clearly flag status as "review" and instruct the farmer to confirm CIB&RC registration for ${safeCrop} with a local KVK.`,
+        `7. STRICT SAFETY RULE: NEVER recommend pesticide dosages (no ml/L, g/acre, kg/ha, or mixing rates).`,
+      ].join('\n');
+
+      const response = await ai.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: prompt,
+        config: {
+          systemInstruction:
+            'You are AgroNexa AI, a senior Indian agronomy and agricultural meteorology specialist trained on ICAR, IIHR, PAU Package of Practices, and CIB&RC safe spraying standards. Produce crisp, practical, farmer-ready weather-aware spray evaluations grounded strictly in the provided live Open-Meteo telemetry. Never recommend pesticide dosages.',
+          responseMimeType: 'application/json',
+          responseSchema: SPRAY_ADVISORY_RESPONSE_SCHEMA,
+        },
+      });
+
+      const rawText = (response.text ?? '').trim();
+      if (!rawText) {
+        return res.status(502).json({ error: 'AI returned an empty spray evaluation. Please try again.' });
+      }
+
+      const parsed = JSON.parse(rawText);
+
+      const validStatuses = new Set(['SUITABLE', 'REVIEW REQUIRED', 'UNSUITABLE', 'INSUFFICIENT DATA']);
+      const normalizedStatus = validStatuses.has(parsed.status) ? parsed.status : 'REVIEW REQUIRED';
+
+      const outcomeMap: Record<string, string> = {
+        SUITABLE: 'Conditions may be suitable.',
+        UNSUITABLE: 'Conditions are unsuitable.',
+        'REVIEW REQUIRED': 'Review required.',
+        'INSUFFICIENT DATA': 'Insufficient data.',
+      };
+
+      const validFactorStatuses = new Set(['suitable', 'review', 'unsuitable', 'insufficient']);
+      const normalizedFactors = Array.isArray(parsed.weatherFactors)
+        ? parsed.weatherFactors.map((f: Record<string, unknown>) => {
+            const fStatus =
+              typeof f.status === 'string' && validFactorStatuses.has(f.status.toLowerCase())
+                ? f.status.toLowerCase()
+                : 'review';
+            return {
+              factor: String(f.factor || 'Environmental Factor'),
+              currentValue: String(f.currentValue || '—'),
+              safeThreshold: String(f.safeThreshold || 'Verify product label'),
+              status: fStatus,
+              isSafe: fStatus === 'suitable',
+              explanation: String(f.explanation || ''),
+              sourceReference: String(f.sourceReference || 'ICAR / PAU & CIB&RC Guidelines'),
+            };
+          })
+        : [];
+
+      const outcomeLabel = outcomeMap[normalizedStatus] || 'Review required.';
+
+      return res.json({
+        status: normalizedStatus,
+        outcomeLabel,
+        title: outcomeLabel,
+        summary: String(parsed.summary || ''),
+        reasons: Array.isArray(parsed.reasons) ? parsed.reasons.map(String) : [],
+        weatherFactors: normalizedFactors,
+        recommendations: Array.isArray(parsed.recommendations) ? parsed.recommendations.map(String) : [],
+        guidanceSource: String(
+          parsed.guidanceSource || 'AgroNexa AI Agronomy Analysis (ICAR / PAU / CIB&RC Guidelines)'
+        ),
+        weatherTimestamp: String(weather.observedAt || ''),
+        dataSource: String(weather.dataSource || 'Open-Meteo Weather API (Live)'),
+        isDemoData: Boolean(weather.isDemoData),
+        legalDisclaimer:
+          'Agricultural Safety Notice: Weather-aware spray guidance is decision-support information only and does not recommend pesticide dosages. Always verify the CIB&RC registered product label, PAU/ICAR Package of Practices, Pre-Harvest Interval (PHI), and local Krishi Vigyan Kendra (KVK) guidance before applying any crop protection product.',
+      });
+    } catch (error: unknown) {
+      const err = error as { status?: number; message?: string };
+      console.error('Spray Advisory AI error:', err);
+      const status = typeof err?.status === 'number' && err.status >= 400 && err.status < 600 ? err.status : 500;
+      const message =
+        status === 403 || status === 401
+          ? 'Unable to authenticate with the Gemini AI service. Please verify your API key in Settings > Secrets.'
+          : status === 429
+          ? 'AI spray advisory rate limit reached temporarily. Please wait a moment and try again.'
+          : err?.message || 'Failed to run AI weather-aware spray analysis. Please try again.';
+      return res.status(status).json({ error: message });
+    }
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

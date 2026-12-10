@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthContext';
-import { Mic, Globe, ChevronDown, Bell, Sprout, ShieldAlert } from 'lucide-react';
+import { Mic, Globe, ChevronDown, Bell, Sprout, ShieldAlert, FileDown } from 'lucide-react';
 import { LanguageCode } from '../../types';
 
 interface NavbarProps {
@@ -27,6 +27,27 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, onOpenV
   ];
 
   const currentLangObj = languages.find((l) => l.code === currentLanguage) || languages[0];
+
+  const handleDownloadStudyPdf = async () => {
+    try {
+      const response = await fetch('/AgroNexa_AI_Study_Material.pdf');
+      if (!response.ok) throw new Error('PDF unavailable');
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'AgroNexa_AI_Study_Material.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch {
+      const a = document.createElement('a');
+      a.href = '/AgroNexa_AI_Study_Material.pdf';
+      a.download = 'AgroNexa_AI_Study_Material.pdf';
+      a.click();
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
@@ -69,6 +90,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, onOpenV
 
         {/* Zone 3: 1-2 primary actions */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Direct Study Material PDF Download */}
+          <button
+            type="button"
+            onClick={handleDownloadStudyPdf}
+            aria-label="Download AgroNexa AI Study Material PDF"
+            title="Download Study Material PDF"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors whitespace-nowrap shadow-2xs cursor-pointer"
+          >
+            <FileDown className="w-3.5 h-3.5" />
+            <span>Study PDF</span>
+          </button>
+
           {/* Quick Voice Prompt Trigger */}
           <button
             onClick={onOpenVoice}

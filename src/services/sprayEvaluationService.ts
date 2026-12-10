@@ -88,6 +88,9 @@ export const VERIFIED_SPRAY_PROFILES: VerifiedSprayGuidanceProfile[] = [
       { displayName: 'Rice / Paddy', keywords: ['rice', 'paddy', 'basmati', 'dhan', 'pr-126'] },
       { displayName: 'Groundnut', keywords: ['groundnut', 'peanut', 'moongfali'] },
       { displayName: 'Soybean', keywords: ['soybean', 'soya'] },
+      { displayName: 'Sugarcane', keywords: ['sugarcane', 'ganna'] },
+      { displayName: 'Banana', keywords: ['banana', 'kela'] },
+      { displayName: 'Tea', keywords: ['tea', 'chai'] },
     ],
     windMaxKmh: 15,
     windReviewKmh: 11,
@@ -118,9 +121,11 @@ export const VERIFIED_SPRAY_PROFILES: VerifiedSprayGuidanceProfile[] = [
     approvedCrops: [
       { displayName: 'Wheat', keywords: ['wheat', 'hd-2967', 'pbw', 'gehun'] },
       { displayName: 'Rice / Paddy', keywords: ['rice', 'paddy', 'basmati', 'dhan'] },
-      { displayName: 'Groundnut', keywords: ['groundnut', 'peanut'] },
+      { displayName: 'Groundnut', keywords: ['groundnut', 'peanut', 'moongfali'] },
       { displayName: 'Chilli', keywords: ['chilli', 'chili', 'mirch'] },
       { displayName: 'Onion', keywords: ['onion', 'pyaz'] },
+      { displayName: 'Soybean', keywords: ['soybean', 'soya'] },
+      { displayName: 'Mango', keywords: ['mango', 'aam'] },
     ],
     windMaxKmh: 15,
     windReviewKmh: 11,
@@ -179,8 +184,13 @@ export const VERIFIED_SPRAY_PROFILES: VerifiedSprayGuidanceProfile[] = [
       { displayName: 'Wheat', keywords: ['wheat', 'hd-2967', 'pbw'] },
       { displayName: 'Rice / Paddy', keywords: ['rice', 'paddy', 'basmati'] },
       { displayName: 'Tomato', keywords: ['tomato', 'tamatar'] },
+      { displayName: 'Potato', keywords: ['potato', 'aloo'] },
       { displayName: 'Chilli', keywords: ['chilli', 'chili', 'mirch'] },
       { displayName: 'Maize', keywords: ['maize', 'corn', 'makka'] },
+      { displayName: 'Onion', keywords: ['onion', 'pyaz'] },
+      { displayName: 'Grapes', keywords: ['grape', 'grapes', 'angoor'] },
+      { displayName: 'Pomegranate', keywords: ['pomegranate', 'anar'] },
+      { displayName: 'Cucumber / Gourd', keywords: ['cucumber', 'gourd', 'kheera', 'lauki', 'tinda', 'bitter gourd'] },
     ],
     windMaxKmh: 15,
     windReviewKmh: 11,
@@ -213,7 +223,19 @@ export const VERIFIED_SPRAY_PROFILES: VerifiedSprayGuidanceProfile[] = [
       { displayName: 'Wheat', keywords: ['wheat', 'hd-2967', 'pbw'] },
       { displayName: 'Rice / Paddy', keywords: ['rice', 'paddy', 'basmati'] },
       { displayName: 'Onion', keywords: ['onion', 'pyaz'] },
+      { displayName: 'Garlic', keywords: ['garlic', 'lahsun'] },
+      { displayName: 'Chilli', keywords: ['chilli', 'chili', 'mirch'] },
       { displayName: 'Grapes', keywords: ['grape', 'grapes', 'angoor'] },
+      { displayName: 'Apple', keywords: ['apple', 'seb'] },
+      { displayName: 'Banana', keywords: ['banana', 'kela'] },
+      { displayName: 'Mango', keywords: ['mango', 'aam'] },
+      { displayName: 'Groundnut', keywords: ['groundnut', 'peanut', 'moongfali'] },
+      { displayName: 'Cabbage', keywords: ['cabbage', 'patta gobhi'] },
+      { displayName: 'Cauliflower', keywords: ['cauliflower', 'phool gobhi', 'gobhi'] },
+      { displayName: 'Cucumber / Gourd', keywords: ['cucumber', 'gourd', 'kheera', 'lauki', 'pumpkin', 'melon'] },
+      { displayName: 'Watermelon', keywords: ['watermelon', 'tarbooz', 'muskmelon'] },
+      { displayName: 'Papaya', keywords: ['papaya', 'papita'] },
+      { displayName: 'Pomegranate', keywords: ['pomegranate', 'anar'] },
     ],
     windMaxKmh: 14,
     windReviewKmh: 10,
@@ -231,20 +253,64 @@ export const VERIFIED_SPRAY_PROFILES: VerifiedSprayGuidanceProfile[] = [
     deltaTUnsuitableMaxC: 10,
     restrictions: [
       'Contact protective fungicide — requires a longer rain-free drying window (up to 6 hours) to prevent wash-off from foliage.',
+      'Ensure uniform coverage of lower and upper leaf surfaces on dry foliage; observe mandatory CIB&RC Pre-Harvest Interval (PHI).',
       'Wear protective mask and gloves while handling wettable powder (WP) formulations.',
     ],
     sourceCitation: 'PAU Package of Practices (Vegetable & Field Crops) & CIB&RC Mancozeb 75% WP Label',
   },
   {
+    id: 'metalaxyl-mancozeb-wp',
+    productName: 'Metalaxyl 8% + Mancozeb 64% WP',
+    aliases: ['metalaxyl', 'ridomil', 'ridomil gold', 'metalaxyl 8', 'metalaxyl mancozeb'],
+    category: 'Fungicide',
+    approvedCrops: [
+      { displayName: 'Potato', keywords: ['potato', 'aloo'] },
+      { displayName: 'Tomato', keywords: ['tomato', 'tamatar'] },
+      { displayName: 'Grapes', keywords: ['grape', 'grapes', 'angoor'] },
+      { displayName: 'Chilli', keywords: ['chilli', 'chili', 'mirch'] },
+      { displayName: 'Onion', keywords: ['onion', 'pyaz'] },
+      { displayName: 'Mustard', keywords: ['mustard', 'sarson', 'rapeseed'] },
+      { displayName: 'Bajra / Pearl Millet', keywords: ['bajra', 'pearl millet', 'millet'] },
+      { displayName: 'Cucumber / Gourd', keywords: ['cucumber', 'gourd', 'kheera', 'lauki'] },
+    ],
+    windMaxKmh: 14,
+    windReviewKmh: 10,
+    windMinInversionKmh: 2,
+    windGustMaxKmh: 20,
+    rainFastHours: 4,
+    rainProbReviewPercent: 28,
+    rainProbUnsuitablePercent: 50,
+    tempMinC: 10,
+    tempReviewMaxC: 30,
+    tempMaxC: 34,
+    rhMinPercent: 40,
+    rhReviewMaxPercent: 86,
+    deltaTReviewMaxC: 8,
+    deltaTUnsuitableMaxC: 10,
+    restrictions: [
+      'Systemic + contact oomycete fungicide — limit consecutive sprays to prevent late/downy mildew resistance as advised by ICAR-CPRI & PAU.',
+      'Apply on dry foliage before heavy dew or rainfall; strictly observe container label PHI.',
+    ],
+    sourceCitation: 'ICAR-CPRI / PAU Vegetable Package of Practices & CIB&RC Metalaxyl + Mancozeb Label',
+  },
+  {
     id: 'copper-oxychloride-50-wp',
     productName: 'Copper Oxychloride 50% WP',
-    aliases: ['copper oxychloride', 'blitox', 'copper 50 wp', 'coc 50'],
+    aliases: ['copper oxychloride', 'blitox', 'copper 50 wp', 'coc 50', 'coc'],
     category: 'Fungicide',
     approvedCrops: [
       { displayName: 'Tomato', keywords: ['tomato', 'tamatar'] },
       { displayName: 'Potato', keywords: ['potato', 'aloo'] },
-      { displayName: 'Citrus / Kinnow', keywords: ['citrus', 'kinnow', 'orange', 'lemon'] },
+      { displayName: 'Citrus / Kinnow', keywords: ['citrus', 'kinnow', 'orange', 'lemon', 'lime', 'mosambi'] },
       { displayName: 'Chilli', keywords: ['chilli', 'chili', 'mirch'] },
+      { displayName: 'Mango', keywords: ['mango', 'aam'] },
+      { displayName: 'Grapes', keywords: ['grape', 'grapes', 'angoor'] },
+      { displayName: 'Banana', keywords: ['banana', 'kela'] },
+      { displayName: 'Pomegranate', keywords: ['pomegranate', 'anar'] },
+      { displayName: 'Onion', keywords: ['onion', 'pyaz'] },
+      { displayName: 'Ginger', keywords: ['ginger', 'adrak'] },
+      { displayName: 'Turmeric', keywords: ['turmeric', 'haldi'] },
+      { displayName: 'Coffee', keywords: ['coffee'] },
     ],
     windMaxKmh: 14,
     windReviewKmh: 10,
@@ -267,6 +333,126 @@ export const VERIFIED_SPRAY_PROFILES: VerifiedSprayGuidanceProfile[] = [
     sourceCitation: 'PAU Fruit & Vegetable Package of Practices & CIB&RC Copper Oxychloride 50% WP Label',
   },
   {
+    id: 'carbendazim-50-wp',
+    productName: 'Carbendazim 50% WP',
+    aliases: ['carbendazim', 'bavistin', 'carbendazim 50', 'carbendazim 50% wp'],
+    category: 'Fungicide',
+    approvedCrops: [
+      { displayName: 'Wheat', keywords: ['wheat', 'gehun'] },
+      { displayName: 'Rice / Paddy', keywords: ['rice', 'paddy', 'dhan'] },
+      { displayName: 'Barley', keywords: ['barley', 'jau'] },
+      { displayName: 'Tomato', keywords: ['tomato', 'tamatar'] },
+      { displayName: 'Brinjal / Eggplant', keywords: ['brinjal', 'eggplant', 'baingan'] },
+      { displayName: 'Pea', keywords: ['pea', 'peas', 'matar'] },
+      { displayName: 'Chickpea / Gram', keywords: ['chickpea', 'gram', 'chana'] },
+      { displayName: 'Pigeonpea / Arhar', keywords: ['pigeonpea', 'arhar', 'tur', 'red gram'] },
+      { displayName: 'Moong / Green Gram', keywords: ['moong', 'mung', 'green gram'] },
+      { displayName: 'Groundnut', keywords: ['groundnut', 'peanut'] },
+      { displayName: 'Apple', keywords: ['apple', 'seb'] },
+      { displayName: 'Mango', keywords: ['mango', 'aam'] },
+      { displayName: 'Grapes', keywords: ['grape', 'grapes'] },
+      { displayName: 'Banana', keywords: ['banana', 'kela'] },
+      { displayName: 'Cotton', keywords: ['cotton', 'kapas'] },
+      { displayName: 'Sugarcane', keywords: ['sugarcane', 'ganna'] },
+      { displayName: 'Cucumber / Gourd', keywords: ['cucumber', 'gourd', 'kheera', 'lauki'] },
+    ],
+    windMaxKmh: 14,
+    windReviewKmh: 10,
+    windMinInversionKmh: 2,
+    windGustMaxKmh: 20,
+    rainFastHours: 4,
+    rainProbReviewPercent: 28,
+    rainProbUnsuitablePercent: 50,
+    tempMinC: 10,
+    tempReviewMaxC: 30,
+    tempMaxC: 34,
+    rhMinPercent: 40,
+    rhReviewMaxPercent: 85,
+    deltaTReviewMaxC: 8,
+    deltaTUnsuitableMaxC: 10,
+    restrictions: [
+      'Check latest state agriculture / APEDA MRL advisories (especially for export grapes, basmati, and horticulture produce) before use.',
+      'Alternate with non-benzimidazole fungicides to delay fungal resistance and strictly follow container PHI.',
+    ],
+    sourceCitation: 'ICAR Package of Practices & CIB&RC Carbendazim 50% WP Label',
+  },
+  {
+    id: 'sulphur-80-wdg',
+    productName: 'Sulphur 80% WDG',
+    aliases: ['sulphur', 'sulfur', 'sulfex', 'wettable sulphur', 'sulphur 80', 'sulphur 80% wdg'],
+    category: 'Fungicide',
+    approvedCrops: [
+      { displayName: 'Grapes', keywords: ['grape', 'grapes', 'angoor'] },
+      { displayName: 'Mango', keywords: ['mango', 'aam'] },
+      { displayName: 'Pea', keywords: ['pea', 'peas', 'matar'] },
+      { displayName: 'Chilli', keywords: ['chilli', 'chili', 'mirch'] },
+      { displayName: 'Okra / Bhindi', keywords: ['okra', 'bhindi'] },
+      { displayName: 'Mustard', keywords: ['mustard', 'sarson'] },
+      { displayName: 'Chickpea / Gram', keywords: ['chickpea', 'gram', 'chana'] },
+      { displayName: 'Moong / Green Gram', keywords: ['moong', 'mung', 'green gram'] },
+      { displayName: 'Black Gram / Urad', keywords: ['urad', 'black gram'] },
+      { displayName: 'Apple', keywords: ['apple', 'seb'] },
+      { displayName: 'Citrus / Kinnow', keywords: ['citrus', 'kinnow', 'orange', 'lemon'] },
+      { displayName: 'Wheat', keywords: ['wheat', 'gehun'] },
+      { displayName: 'Tomato', keywords: ['tomato', 'tamatar'] },
+      { displayName: 'Cucumber / Gourd', keywords: ['cucumber', 'gourd', 'kheera', 'lauki'] },
+    ],
+    windMaxKmh: 14,
+    windReviewKmh: 10,
+    windMinInversionKmh: 2,
+    windGustMaxKmh: 20,
+    rainFastHours: 4,
+    rainProbReviewPercent: 28,
+    rainProbUnsuitablePercent: 50,
+    tempMinC: 12,
+    tempReviewMaxC: 28,
+    tempMaxC: 32,
+    rhMinPercent: 40,
+    rhReviewMaxPercent: 85,
+    deltaTReviewMaxC: 8,
+    deltaTUnsuitableMaxC: 10,
+    restrictions: [
+      'HEAT SENSITIVE: Do not apply wettable sulphur when ambient temperature exceeds 32°C or within 2 weeks of oil sprays, as sulphur can scorch leaves and young fruits.',
+      'Avoid spraying sulphur-sensitive cucurbit varieties under bright midday sun; verify CIB&RC label precautions.',
+    ],
+    sourceCitation: 'ICAR-IIHR / PAU Package of Practices & CIB&RC Sulphur 80% WDG Label',
+  },
+  {
+    id: 'hexaconazole-5-ec',
+    productName: 'Hexaconazole 5% EC',
+    aliases: ['hexaconazole', 'contaf', 'hexaconazole 5', 'hexaconazole 5% ec'],
+    category: 'Fungicide',
+    approvedCrops: [
+      { displayName: 'Rice / Paddy', keywords: ['rice', 'paddy', 'basmati', 'dhan'] },
+      { displayName: 'Mango', keywords: ['mango', 'aam'] },
+      { displayName: 'Grapes', keywords: ['grape', 'grapes', 'angoor'] },
+      { displayName: 'Apple', keywords: ['apple', 'seb'] },
+      { displayName: 'Groundnut', keywords: ['groundnut', 'peanut'] },
+      { displayName: 'Soybean', keywords: ['soybean', 'soya'] },
+      { displayName: 'Chilli', keywords: ['chilli', 'chili', 'mirch'] },
+      { displayName: 'Tea', keywords: ['tea', 'chai'] },
+    ],
+    windMaxKmh: 15,
+    windReviewKmh: 11,
+    windMinInversionKmh: 2,
+    windGustMaxKmh: 22,
+    rainFastHours: 3,
+    rainProbReviewPercent: 30,
+    rainProbUnsuitablePercent: 55,
+    tempMinC: 12,
+    tempReviewMaxC: 30,
+    tempMaxC: 35,
+    rhMinPercent: 40,
+    rhReviewMaxPercent: 85,
+    deltaTReviewMaxC: 8,
+    deltaTUnsuitableMaxC: 10,
+    restrictions: [
+      'Apply on dry foliage avoiding active mango/fruit blossom peak pollinator hours; observe CIB&RC container PHI.',
+      'Avoid drift onto aquatic bodies and non-target sensitive orchard canopies.',
+    ],
+    sourceCitation: 'ICAR-IIHR / PAU Orchard & Field Crop Guidelines & CIB&RC Hexaconazole 5% EC Label',
+  },
+  {
     id: 'imidacloprid-17-8-sl',
     productName: 'Imidacloprid 17.8% SL',
     aliases: ['imidacloprid', 'confidor', 'imidacloprid 17.8', 'imidacloprid 17.8% sl'],
@@ -276,8 +462,15 @@ export const VERIFIED_SPRAY_PROFILES: VerifiedSprayGuidanceProfile[] = [
       { displayName: 'Rice / Paddy', keywords: ['rice', 'paddy', 'basmati'] },
       { displayName: 'Sugarcane', keywords: ['sugarcane', 'ganna'] },
       { displayName: 'Chilli', keywords: ['chilli', 'chili', 'mirch'] },
-      { displayName: 'Okra', keywords: ['okra', 'bhindi'] },
+      { displayName: 'Okra / Bhindi', keywords: ['okra', 'bhindi'] },
       { displayName: 'Mango', keywords: ['mango', 'aam'] },
+      { displayName: 'Tomato', keywords: ['tomato', 'tamatar'] },
+      { displayName: 'Potato', keywords: ['potato', 'aloo'] },
+      { displayName: 'Brinjal / Eggplant', keywords: ['brinjal', 'eggplant', 'baingan'] },
+      { displayName: 'Citrus / Kinnow', keywords: ['citrus', 'kinnow', 'orange', 'lemon'] },
+      { displayName: 'Groundnut', keywords: ['groundnut', 'peanut'] },
+      { displayName: 'Sunflower', keywords: ['sunflower', 'surajmukhi'] },
+      { displayName: 'Watermelon', keywords: ['watermelon', 'tarbooz'] },
     ],
     windMaxKmh: 14,
     windReviewKmh: 10,
@@ -295,7 +488,7 @@ export const VERIFIED_SPRAY_PROFILES: VerifiedSprayGuidanceProfile[] = [
     deltaTUnsuitableMaxC: 10,
     restrictions: [
       'HIGHLY TOXIC TO HONEYBEES: Do not spray during crop flowering or active pollinator foraging hours (apply only in late evening if permitted by CIB&RC label).',
-      'Verify economic threshold level (ETL) scouting per PAU guidelines before any insecticide application.',
+      'Verify economic threshold level (ETL) scouting per PAU / ICAR guidelines before any insecticide application.',
     ],
     sourceCitation: 'PAU Cotton/Kharif Package of Practices & CIB&RC Imidacloprid 17.8% SL Label',
   },
@@ -311,6 +504,15 @@ export const VERIFIED_SPRAY_PROFILES: VerifiedSprayGuidanceProfile[] = [
       { displayName: 'Tomato', keywords: ['tomato', 'tamatar'] },
       { displayName: 'Soybean', keywords: ['soybean', 'soya'] },
       { displayName: 'Cabbage', keywords: ['cabbage', 'patta gobhi'] },
+      { displayName: 'Cauliflower', keywords: ['cauliflower', 'phool gobhi', 'gobhi'] },
+      { displayName: 'Chilli', keywords: ['chilli', 'chili', 'mirch'] },
+      { displayName: 'Brinjal / Eggplant', keywords: ['brinjal', 'eggplant', 'baingan'] },
+      { displayName: 'Okra / Bhindi', keywords: ['okra', 'bhindi'] },
+      { displayName: 'Pigeonpea / Arhar', keywords: ['pigeonpea', 'arhar', 'tur'] },
+      { displayName: 'Chickpea / Gram', keywords: ['chickpea', 'gram', 'chana'] },
+      { displayName: 'Maize', keywords: ['maize', 'corn', 'makka'] },
+      { displayName: 'Black Gram / Urad', keywords: ['urad', 'black gram'] },
+      { displayName: 'Groundnut', keywords: ['groundnut', 'peanut'] },
     ],
     windMaxKmh: 15,
     windReviewKmh: 11,
@@ -333,6 +535,82 @@ export const VERIFIED_SPRAY_PROFILES: VerifiedSprayGuidanceProfile[] = [
     sourceCitation: 'PAU Package of Practices & CIB&RC Chlorantraniliprole 18.5% SC Label',
   },
   {
+    id: 'thiamethoxam-25-wg',
+    productName: 'Thiamethoxam 25% WG',
+    aliases: ['thiamethoxam', 'actara', 'thiamethoxam 25', 'thiamethoxam 25% wg'],
+    category: 'Insecticide',
+    approvedCrops: [
+      { displayName: 'Rice / Paddy', keywords: ['rice', 'paddy', 'basmati'] },
+      { displayName: 'Cotton', keywords: ['cotton', 'kapas', 'narma'] },
+      { displayName: 'Okra / Bhindi', keywords: ['okra', 'bhindi'] },
+      { displayName: 'Mango', keywords: ['mango', 'aam'] },
+      { displayName: 'Wheat', keywords: ['wheat', 'gehun'] },
+      { displayName: 'Mustard', keywords: ['mustard', 'sarson'] },
+      { displayName: 'Tomato', keywords: ['tomato', 'tamatar'] },
+      { displayName: 'Brinjal / Eggplant', keywords: ['brinjal', 'eggplant', 'baingan'] },
+      { displayName: 'Potato', keywords: ['potato', 'aloo'] },
+      { displayName: 'Citrus / Kinnow', keywords: ['citrus', 'kinnow', 'orange', 'lemon'] },
+      { displayName: 'Tea', keywords: ['tea', 'chai'] },
+    ],
+    windMaxKmh: 14,
+    windReviewKmh: 10,
+    windMinInversionKmh: 2,
+    windGustMaxKmh: 20,
+    rainFastHours: 3,
+    rainProbReviewPercent: 30,
+    rainProbUnsuitablePercent: 55,
+    tempMinC: 12,
+    tempReviewMaxC: 31,
+    tempMaxC: 35,
+    rhMinPercent: 40,
+    rhReviewMaxPercent: 85,
+    deltaTReviewMaxC: 8,
+    deltaTUnsuitableMaxC: 10,
+    restrictions: [
+      'TOXIC TO BEES: Avoid spraying during mustard/vegetable/orchard bloom or peak daytime bee activity; prefer late afternoon only if ETL is crossed.',
+      'Observe CIB&RC registered Pre-Harvest Interval (PHI) and avoid drift near water sources.',
+    ],
+    sourceCitation: 'PAU Rabi/Kharif Package of Practices & CIB&RC Thiamethoxam 25% WG Label',
+  },
+  {
+    id: 'emamectin-benzoate-5-sg',
+    productName: 'Emamectin Benzoate 5% SG',
+    aliases: ['emamectin', 'emamectin benzoate', 'proclaim', 'emamectin 5', 'emamectin 5% sg'],
+    category: 'Insecticide',
+    approvedCrops: [
+      { displayName: 'Cotton', keywords: ['cotton', 'kapas'] },
+      { displayName: 'Okra / Bhindi', keywords: ['okra', 'bhindi'] },
+      { displayName: 'Cabbage', keywords: ['cabbage', 'patta gobhi'] },
+      { displayName: 'Cauliflower', keywords: ['cauliflower', 'phool gobhi', 'gobhi'] },
+      { displayName: 'Chilli', keywords: ['chilli', 'chili', 'mirch'] },
+      { displayName: 'Brinjal / Eggplant', keywords: ['brinjal', 'eggplant', 'baingan'] },
+      { displayName: 'Chickpea / Gram', keywords: ['chickpea', 'gram', 'chana'] },
+      { displayName: 'Pigeonpea / Arhar', keywords: ['pigeonpea', 'arhar', 'tur'] },
+      { displayName: 'Tomato', keywords: ['tomato', 'tamatar'] },
+      { displayName: 'Grapes', keywords: ['grape', 'grapes', 'angoor'] },
+      { displayName: 'Maize', keywords: ['maize', 'corn', 'makka'] },
+    ],
+    windMaxKmh: 14,
+    windReviewKmh: 10,
+    windMinInversionKmh: 2,
+    windGustMaxKmh: 20,
+    rainFastHours: 3,
+    rainProbReviewPercent: 30,
+    rainProbUnsuitablePercent: 50,
+    tempMinC: 14,
+    tempReviewMaxC: 30,
+    tempMaxC: 34,
+    rhMinPercent: 40,
+    rhReviewMaxPercent: 85,
+    deltaTReviewMaxC: 8,
+    deltaTUnsuitableMaxC: 10,
+    restrictions: [
+      'Apply during cool evening hours for best efficacy against nocturnal lepidopteran larvae (pod borer, fruit borer, fall armyworm) and to protect honeybees.',
+      'Strictly observe CIB&RC Pre-Harvest Interval (PHI) on fresh-market vegetables.',
+    ],
+    sourceCitation: 'ICAR-IIMR / PAU Vegetable IPM Package & CIB&RC Emamectin Benzoate 5% SG Label',
+  },
+  {
     id: 'azadirachtin-neem-oil',
     productName: 'Azadirachtin (Neem Oil) 1500 ppm',
     aliases: ['azadirachtin', 'neem oil', 'neem', 'nimbecidine', 'azadirachtin 1500', 'azadirachtin 3000'],
@@ -342,10 +620,24 @@ export const VERIFIED_SPRAY_PROFILES: VerifiedSprayGuidanceProfile[] = [
       { displayName: 'Rice / Paddy', keywords: ['rice', 'paddy', 'basmati'] },
       { displayName: 'Cotton', keywords: ['cotton', 'kapas', 'narma'] },
       { displayName: 'Tomato', keywords: ['tomato', 'tamatar'] },
-      { displayName: 'Chilli', keywords: ['chilli', 'chili'] },
-      { displayName: 'Okra', keywords: ['okra', 'bhindi'] },
+      { displayName: 'Potato', keywords: ['potato', 'aloo'] },
+      { displayName: 'Chilli', keywords: ['chilli', 'chili', 'mirch'] },
+      { displayName: 'Okra / Bhindi', keywords: ['okra', 'bhindi'] },
+      { displayName: 'Brinjal / Eggplant', keywords: ['brinjal', 'eggplant', 'baingan'] },
       { displayName: 'Mustard', keywords: ['mustard', 'sarson'] },
       { displayName: 'Soybean', keywords: ['soybean', 'soya'] },
+      { displayName: 'Groundnut', keywords: ['groundnut', 'peanut'] },
+      { displayName: 'Chickpea / Gram', keywords: ['chickpea', 'gram', 'chana'] },
+      { displayName: 'Pigeonpea / Arhar', keywords: ['pigeonpea', 'arhar', 'tur'] },
+      { displayName: 'Cabbage', keywords: ['cabbage', 'patta gobhi'] },
+      { displayName: 'Cauliflower', keywords: ['cauliflower', 'phool gobhi', 'gobhi'] },
+      { displayName: 'Onion', keywords: ['onion', 'pyaz'] },
+      { displayName: 'Mango', keywords: ['mango', 'aam'] },
+      { displayName: 'Citrus / Kinnow', keywords: ['citrus', 'kinnow', 'orange', 'lemon'] },
+      { displayName: 'Banana', keywords: ['banana', 'kela'] },
+      { displayName: 'Papaya', keywords: ['papaya', 'papita'] },
+      { displayName: 'Cucumber / Gourd', keywords: ['cucumber', 'gourd', 'kheera', 'lauki'] },
+      { displayName: 'Pea', keywords: ['pea', 'peas', 'matar'] },
     ],
     windMaxKmh: 14,
     windReviewKmh: 10,
@@ -369,23 +661,249 @@ export const VERIFIED_SPRAY_PROFILES: VerifiedSprayGuidanceProfile[] = [
   },
 ];
 
+export interface CropSprayDefault {
+  displayName: string;
+  keywords: string[];
+  defaultChemical: string;
+  defaultPest: string;
+}
+
+export const CROP_DEFAULT_SPRAY_MAP: CropSprayDefault[] = [
+  {
+    displayName: 'Wheat (HD-2967)',
+    keywords: ['wheat', 'hd-2967', 'pbw', 'wh-1105', 'gehun'],
+    defaultChemical: 'Propiconazole 25% EC',
+    defaultPest: 'Yellow Stripe Rust / Fungal Prevention',
+  },
+  {
+    displayName: 'Rice / Paddy (PR-126)',
+    keywords: ['rice', 'paddy', 'basmati', 'dhan', 'pr-126', 'pusa'],
+    defaultChemical: 'Tricyclazole 75% WP',
+    defaultPest: 'Rice Blast / Leaf Spot Prevention',
+  },
+  {
+    displayName: 'Tomato',
+    keywords: ['tomato', 'tamatar'],
+    defaultChemical: 'Mancozeb 75% WP',
+    defaultPest: 'Early & Late Blight Prevention',
+  },
+  {
+    displayName: 'Potato',
+    keywords: ['potato', 'aloo'],
+    defaultChemical: 'Metalaxyl 8% + Mancozeb 64% WP',
+    defaultPest: 'Late Blight / Fungal Control',
+  },
+  {
+    displayName: 'Onion',
+    keywords: ['onion', 'pyaz'],
+    defaultChemical: 'Mancozeb 75% WP',
+    defaultPest: 'Purple Blotch / Stemphylium Blight',
+  },
+  {
+    displayName: 'Chilli',
+    keywords: ['chilli', 'chili', 'mirch'],
+    defaultChemical: 'Azoxystrobin 18.2% + Difenoconazole 11.4% SC',
+    defaultPest: 'Anthracnose / Fruit Rot & Dieback',
+  },
+  {
+    displayName: 'Cotton (Bt Cotton)',
+    keywords: ['cotton', 'kapas', 'narma'],
+    defaultChemical: 'Imidacloprid 17.8% SL',
+    defaultPest: 'Whitefly & Jassid Management',
+  },
+  {
+    displayName: 'Sugarcane',
+    keywords: ['sugarcane', 'ganna'],
+    defaultChemical: 'Chlorantraniliprole 18.5% SC',
+    defaultPest: 'Early Shoot Borer & Top Borer',
+  },
+  {
+    displayName: 'Maize / Corn',
+    keywords: ['maize', 'corn', 'makka'],
+    defaultChemical: 'Emamectin Benzoate 5% SG',
+    defaultPest: 'Fall Armyworm Management',
+  },
+  {
+    displayName: 'Mustard',
+    keywords: ['mustard', 'sarson', 'rapeseed'],
+    defaultChemical: 'Thiamethoxam 25% WG',
+    defaultPest: 'Mustard Aphid (Chepa)',
+  },
+  {
+    displayName: 'Soybean',
+    keywords: ['soybean', 'soya'],
+    defaultChemical: 'Chlorantraniliprole 18.5% SC',
+    defaultPest: 'Girdle Beetle & Semilooper',
+  },
+  {
+    displayName: 'Groundnut',
+    keywords: ['groundnut', 'peanut', 'moongfali'],
+    defaultChemical: 'Tebuconazole 25.9% EC',
+    defaultPest: 'Tikka Leaf Spot & Rust',
+  },
+  {
+    displayName: 'Chickpea / Gram',
+    keywords: ['chickpea', 'gram', 'chana'],
+    defaultChemical: 'Emamectin Benzoate 5% SG',
+    defaultPest: 'Gram Pod Borer (Helicoverpa)',
+  },
+  {
+    displayName: 'Pigeonpea / Arhar',
+    keywords: ['pigeonpea', 'arhar', 'tur', 'red gram'],
+    defaultChemical: 'Chlorantraniliprole 18.5% SC',
+    defaultPest: 'Pod Borer Complex',
+  },
+  {
+    displayName: 'Moong / Green Gram',
+    keywords: ['moong', 'mung', 'green gram'],
+    defaultChemical: 'Sulphur 80% WDG',
+    defaultPest: 'Powdery Mildew Prevention',
+  },
+  {
+    displayName: 'Black Gram / Urad',
+    keywords: ['urad', 'black gram'],
+    defaultChemical: 'Sulphur 80% WDG',
+    defaultPest: 'Powdery Mildew Prevention',
+  },
+  {
+    displayName: 'Brinjal / Eggplant',
+    keywords: ['brinjal', 'eggplant', 'baingan'],
+    defaultChemical: 'Emamectin Benzoate 5% SG',
+    defaultPest: 'Shoot & Fruit Borer',
+  },
+  {
+    displayName: 'Okra / Bhindi',
+    keywords: ['okra', 'bhindi'],
+    defaultChemical: 'Imidacloprid 17.8% SL',
+    defaultPest: 'Jassid & Whitefly Control',
+  },
+  {
+    displayName: 'Cabbage',
+    keywords: ['cabbage', 'patta gobhi'],
+    defaultChemical: 'Chlorantraniliprole 18.5% SC',
+    defaultPest: 'Diamondback Moth',
+  },
+  {
+    displayName: 'Cauliflower',
+    keywords: ['cauliflower', 'phool gobhi', 'gobhi'],
+    defaultChemical: 'Chlorantraniliprole 18.5% SC',
+    defaultPest: 'Diamondback Moth & Head Borer',
+  },
+  {
+    displayName: 'Pea',
+    keywords: ['pea', 'peas', 'matar'],
+    defaultChemical: 'Sulphur 80% WDG',
+    defaultPest: 'Powdery Mildew',
+  },
+  {
+    displayName: 'Cucumber / Gourd',
+    keywords: ['cucumber', 'gourd', 'kheera', 'lauki', 'pumpkin', 'tinda'],
+    defaultChemical: 'Mancozeb 75% WP',
+    defaultPest: 'Downy Mildew Prevention',
+  },
+  {
+    displayName: 'Watermelon',
+    keywords: ['watermelon', 'tarbooz', 'muskmelon'],
+    defaultChemical: 'Mancozeb 75% WP',
+    defaultPest: 'Downy Mildew & Anthracnose',
+  },
+  {
+    displayName: 'Garlic',
+    keywords: ['garlic', 'lahsun'],
+    defaultChemical: 'Mancozeb 75% WP',
+    defaultPest: 'Purple Blotch / Stemphylium Blight',
+  },
+  {
+    displayName: 'Ginger',
+    keywords: ['ginger', 'adrak'],
+    defaultChemical: 'Copper Oxychloride 50% WP',
+    defaultPest: 'Soft Rot & Leaf Spot',
+  },
+  {
+    displayName: 'Turmeric',
+    keywords: ['turmeric', 'haldi'],
+    defaultChemical: 'Copper Oxychloride 50% WP',
+    defaultPest: 'Leaf Blotch & Leaf Spot',
+  },
+  {
+    displayName: 'Mango',
+    keywords: ['mango', 'aam'],
+    defaultChemical: 'Hexaconazole 5% EC',
+    defaultPest: 'Powdery Mildew Prevention',
+  },
+  {
+    displayName: 'Banana',
+    keywords: ['banana', 'kela'],
+    defaultChemical: 'Propiconazole 25% EC',
+    defaultPest: 'Sigatoka Leaf Spot',
+  },
+  {
+    displayName: 'Grapes',
+    keywords: ['grape', 'grapes', 'angoor'],
+    defaultChemical: 'Sulphur 80% WDG',
+    defaultPest: 'Powdery Mildew Control',
+  },
+  {
+    displayName: 'Citrus / Kinnow',
+    keywords: ['citrus', 'kinnow', 'orange', 'lemon', 'lime', 'mosambi'],
+    defaultChemical: 'Copper Oxychloride 50% WP',
+    defaultPest: 'Citrus Canker Prevention',
+  },
+  {
+    displayName: 'Apple',
+    keywords: ['apple', 'seb'],
+    defaultChemical: 'Mancozeb 75% WP',
+    defaultPest: 'Apple Scab Prevention',
+  },
+  {
+    displayName: 'Pomegranate',
+    keywords: ['pomegranate', 'anar'],
+    defaultChemical: 'Copper Oxychloride 50% WP',
+    defaultPest: 'Bacterial & Fungal Blight',
+  },
+  {
+    displayName: 'Papaya',
+    keywords: ['papaya', 'papita'],
+    defaultChemical: 'Mancozeb 75% WP',
+    defaultPest: 'Fungal Leaf Spot / Anthracnose',
+  },
+  {
+    displayName: 'Barley',
+    keywords: ['barley', 'jau'],
+    defaultChemical: 'Carbendazim 50% WP',
+    defaultPest: 'Leaf Blight & Smut Prevention',
+  },
+  {
+    displayName: 'Bajra / Pearl Millet',
+    keywords: ['bajra', 'pearl millet', 'millet'],
+    defaultChemical: 'Metalaxyl 8% + Mancozeb 64% WP',
+    defaultPest: 'Downy Mildew Prevention',
+  },
+  {
+    displayName: 'Sunflower',
+    keywords: ['sunflower', 'surajmukhi'],
+    defaultChemical: 'Imidacloprid 17.8% SL',
+    defaultPest: 'Sucking Pests / Jassid',
+  },
+];
+
+export const findCropSprayDefault = (cropInput: string): CropSprayDefault | null => {
+  const clean = cropInput.trim().toLowerCase();
+  if (clean.length < 2) return null;
+  return (
+    CROP_DEFAULT_SPRAY_MAP.find((entry) =>
+      entry.keywords.some((kw) => clean === kw || clean.includes(kw))
+    ) || null
+  );
+};
+
 export const VERIFIED_PRODUCT_SUGGESTIONS: string[] = VERIFIED_SPRAY_PROFILES.map(
   (p) => p.productName
 );
 
-export const VERIFIED_CROP_SUGGESTIONS: string[] = [
-  'Wheat (HD-2967)',
-  'Rice / Paddy (PR-126)',
-  'Cotton (Bt Cotton)',
-  'Tomato',
-  'Potato',
-  'Sugarcane',
-  'Chilli',
-  'Mustard',
-  'Soybean',
-  'Groundnut',
-  'Onion',
-];
+export const VERIFIED_CROP_SUGGESTIONS: string[] = CROP_DEFAULT_SPRAY_MAP.map(
+  (c) => c.displayName
+);
 
 const sanitizeProductInput = (raw?: string): string => {
   if (!raw) return '';
@@ -395,7 +913,7 @@ const sanitizeProductInput = (raw?: string): string => {
 export const validateSprayInputs = (req: SprayAdvisoryRequest): SprayInputValidationErrors => {
   const errors: SprayInputValidationErrors = {};
   if (!req.crop || req.crop.trim().length < 2) {
-    errors.crop = 'Target Crop is required (e.g., "Wheat (HD-2967)").';
+    errors.crop = 'Target Crop is required (e.g., "Wheat (HD-2967)", "Tomato", "Potato").';
   }
   if (!req.location || req.location.trim().length < 2) {
     errors.location = 'Farm Location is required (e.g., "Jalandhar, Punjab").';
@@ -859,7 +1377,81 @@ export const evaluateSprayConditions = (
 export interface LiveSprayEvaluationResponse {
   weather: LiveSprayWeather;
   evaluation: SprayEvaluation;
+  evaluationMode?: 'verified-registry' | 'ai-assisted';
 }
+
+export interface RunLiveSprayOptions {
+  /** Automatically call server-side AI spray analysis (/api/spray-advisory) for crops/products outside the static PAU/CIB&RC registry. Defaults to true in browser environments. */
+  enableAiFallback?: boolean;
+  /** Optional custom API endpoint URL (defaults to '/api/spray-advisory'). */
+  aiEndpointUrl?: string;
+}
+
+/**
+ * Calls server-side Gemini AI (/api/spray-advisory) with live Open-Meteo weather telemetry
+ * to generate a structured 6-factor weather-aware spray assessment for ANY crop or product
+ * not present in the local PAU/CIB&RC static registry.
+ */
+export const requestAiSprayEvaluation = async (
+  req: SprayAdvisoryRequest,
+  weather: LiveSprayWeather,
+  fetchImpl: typeof fetch = fetch,
+  endpointUrl: string = '/api/spray-advisory'
+): Promise<SprayEvaluation> => {
+  const response = await fetchImpl(endpointUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      crop: req.crop.trim(),
+      location: req.location.trim(),
+      chemicalName: sanitizeProductInput(req.chemicalName),
+      targetPest: req.targetPest?.trim() || '',
+      weather: {
+        locationDisplayName: weather.location.displayName,
+        temperatureC: weather.temperatureC,
+        feelsLikeC: weather.feelsLikeC,
+        condition: weather.condition,
+        humidityPercent: weather.humidityPercent,
+        windSpeedKmh: weather.windSpeedKmh,
+        windGustsKmh: weather.windGustsKmh,
+        windDirection: weather.windDirection,
+        windDirectionDeg: weather.windDirectionDeg,
+        currentPrecipitationMm: weather.currentPrecipitationMm,
+        rainProbabilityNext6hPercent: weather.rainProbabilityNext6hPercent,
+        rainAmountNext6hMm: weather.rainAmountNext6hMm,
+        maxWindNext6hKmh: weather.maxWindNext6hKmh,
+        deltaT: weather.deltaT,
+        observedAt: weather.observedAt,
+        timezone: weather.timezone,
+        dataSource: weather.dataSource,
+        isDemoData: weather.isDemoData,
+        hourlyNext6h: weather.hourlyNext12h.slice(0, 6),
+      },
+    }),
+  });
+
+  if (!response.ok) {
+    let errorMsg = `AI spray evaluation failed (HTTP ${response.status}).`;
+    try {
+      const errBody = await response.json();
+      if (errBody && typeof errBody.error === 'string' && errBody.error.trim()) {
+        errorMsg = errBody.error.trim();
+      }
+    } catch {
+      // Ignore JSON parse errors on error responses
+    }
+    throw new Error(errorMsg);
+  }
+
+  const data = (await response.json()) as SprayEvaluation;
+  return {
+    ...data,
+    weatherTimestamp: weather.observedAt,
+    dataSource: weather.dataSource,
+    isDemoData: weather.isDemoData,
+    legalDisclaimer: data.legalDisclaimer || LEGAL_DISCLAIMER,
+  };
+};
 
 /**
  * End-to-end asynchronous Spray Advisory pipeline:
@@ -867,10 +1459,12 @@ export interface LiveSprayEvaluationResponse {
  * 2. Geocodes farm location via Open-Meteo Geocoding API
  * 3. Fetches live current & hourly weather via Open-Meteo Forecast API
  * 4. Evaluates spray conditions against verified PAU / CIB&RC crop-product profiles
+ * 5. For any other crop/product, invokes server-side Gemini AI (/api/spray-advisory) with live Open-Meteo telemetry
  */
 export const runLiveSprayEvaluation = async (
   req: SprayAdvisoryRequest,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  options: RunLiveSprayOptions = {}
 ): Promise<LiveSprayEvaluationResponse> => {
   const fieldErrors = validateSprayInputs(req);
   if (Object.keys(fieldErrors).length > 0) {
@@ -881,5 +1475,38 @@ export const runLiveSprayEvaluation = async (
   const weather = await fetchLiveSprayWeather(geocodedLocation, fetchImpl);
   const evaluation = evaluateSprayConditions(req, weather);
 
-  return { weather, evaluation };
+  const shouldUseAi =
+    evaluation.status === 'INSUFFICIENT DATA' &&
+    (options.enableAiFallback ?? typeof window !== 'undefined');
+
+  if (shouldUseAi) {
+    try {
+      const aiEvaluation = await requestAiSprayEvaluation(
+        req,
+        weather,
+        fetchImpl,
+        options.aiEndpointUrl
+      );
+      return {
+        weather,
+        evaluation: aiEvaluation,
+        evaluationMode: 'ai-assisted',
+      };
+    } catch (aiErr) {
+      const aiReason =
+        aiErr instanceof Error
+          ? `AI custom-crop advisory unavailable: ${aiErr.message}`
+          : 'AI custom-crop advisory was temporarily unavailable.';
+      return {
+        weather,
+        evaluation: {
+          ...evaluation,
+          reasons: [...evaluation.reasons, aiReason],
+        },
+        evaluationMode: 'verified-registry',
+      };
+    }
+  }
+
+  return { weather, evaluation, evaluationMode: 'verified-registry' };
 };
